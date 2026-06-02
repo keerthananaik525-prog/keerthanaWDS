@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+    	<head>
+      <title>Shopping Cart</title>
+      </head>
+      <header>
+        <center>
+            <img src="D:\keethuhtml\vegitableshorizontal.jpg" align="center" alt="header image" width="900"  height="250">
+        </center>
+        <marquee behaviour="alternate" scrollamout="10" direction="left">
+            <font size="6" color="#ff9933" face="Arial"><b>Fresh Vegetables</b></font>
+            <font size="6" color="#000080" face="Arial"><b>-</b></font>
+            <font size="6" color="#138808" face="Arial"><b>From the forms to your kitchen</b></font>
+        </marquee>
+    </header>
+    <body bgcolor="#ccccff">
+        <center>
+            <table border="2" cellpadding="5" cellspacing="5">
+                <tr>
+                    
+                        <td><img src="d:\keethuhtml\eggplant.webp"  width="100" height="100" ></td>
+                        <td>Eggplant:Purple
+                            <br>Quantity:500gms
+                            <br>Price:₹70.00/kg</td>
+                            <td>₹35.00</td>
+                            <td><input type="button" onclick="addToCart(35.00)" value="add to cart"</td>
+                        </tr>
+                        <tr>
+                
+                        <td><img src="d:\keethuhtml\tomato.webp" width="100" height="100" ></td>
+                        <td>Tomato:Hybird
+                            <br>Quantity:1kg
+                            <br>Price:₹30.00/kg</td>
+                            <td>₹30.00</td>
+                            <td><input type="button" onclick="addToCart(30.00)" value="add to cart"</td>
+                        </tr>
+                        <tr>
+                    
+                        <td><img src="d:\keethuhtml\localtomato.webp" width="100" height="100"></td>
+                        <td>Tomato:Local
+                            <br>Quantity:1kg
+                            <br>Price:₹40.00/kg</td>
+                            <td>₹40.00</td>
+                            <td><input type="button" onclick="addToCart(40.00)" value="add to cart"</td>
+                        </tr>
+                        <tr>
+                    
+                        <td><img src="d:\keethuhtml\ladiesfinger.webp" width="100" height="100" ></td>
+                        <td>Okra:Bhindi
+                            <br>Quantity:500gms
+                            <br>Price:₹90.00/kg</td>
+                            <td>₹45.00</td>
+                            <td><input type="button" onclick="addToCart(45.00)" value="add to cart"</td>
+                        </tr>
+                        <tr>
+                    
+                        <td><img src="d:\keethuhtml\chilli.jpg" width="100" height="100"></td>
+                        <td>Chillies:Green
+                            <br>Quantity:250gms
+                            <br>Price:₹100.00/kg</td>
+                            <td>₹25.00</td>
+                            <td><input type="button" onclick="addToCart(25.00)" value="add to cart"</td>
+                        </tr>
+                            <tr>
+                    
+                        <td><img src="d:\keethuhtml\cucumber.jpg" width="100" height="100"></td>
+                        <td>Cucumber:Indian
+                            <br>Quantity:500gms
+                            <br>Price:₹80.00/kg</td>
+                            <td>₹40.00</td>
+                            <td><input type="button" onclick="addToCart(40.00)" value="add to cart"</td>
+                        </tr>
+
+                        </td>
+                    </td>
+                </tr>
+            </center>
+
+            </table>
+        <button onclick="calculateTotal()" id="SubmitBtn">Submit</button>
+    <script>
+        let totalAmount=0;
+        function addToCart(price)
+        {
+            alert("Item Added to cart");
+            totalAmount+=price;
+        }
+        function calculateTotal()
+        {
+            alert("Total Amount:₹"+totalAmount)
+        }
+    </script>
+    </body>
+</html>

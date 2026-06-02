@@ -1,0 +1,487 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        margin:0;
+        padding:30px 20px;
+        background-color: rgb(127, 255, 255);
+        font-family: 'Times New Roman',Times,serif;
+        min-height: 100vh;
+    }
+    .card{
+        max-width: 900px;
+        margin:0 auto;
+        background-color: rgb(218, 160, 193);
+        border: 6px solid #003366;
+
+    }
+    /* Header */
+    .header{
+        background-color: #1a4072;;
+        color: #ffffff;
+        padding:20px 30px;
+        text-align: center;
+    }
+    .header-top{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+    }
+    .emblem{
+        width: 60px;
+        height: 60px;
+        background-color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+    .header h1{
+        margin: 0;
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .header .subtitle{
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: #dbe7ff;
+        letter-spacing: 0.5px;
+    }
+    .header-bottom{
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255,255,255,0.3);
+    }
+    .header h2{
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        color: #f1bd1f;
+    }
+    .header .exam-year{
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: #c8d8f0;
+    }
+    /* Body */
+    .body{
+        padding: 24px 30px;
+    }
+    /* student info row */
+   
+.student-info-row {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 24px;
+gap: 20px;
+}
+
+.student-details {
+flex: 1;
+}
+
+/* Info Table */
+table.info-table {
+border-collapse: collapse;
+font-size: 13px;
+width: 100%;
+}
+
+table.info-table td {
+padding: 7px 10px;
+}
+
+table.info-table td.label {
+font-weight: bold;
+color: #11076b;
+width: 40%;
+}
+
+table.info-table tr:nth-child(odd) {
+background-color:  #f4f7fc;
+}
+
+table.info-table tr:nth-child(even) {
+background-color: #ffffff;
+}
+
+/* Photo */
+.photo-box {
+text-align: center;
+flex-shrink: 0;
+}
+
+.photo-wrapper {
+border: 2px solid #003366;
+padding: 4px;
+background-color: #f5f5f5;
+display: inline-block;
+}
+
+.photo-wrapper img {
+display: block;
+object-fit: cover;
+}
+
+.photo-label {
+margin: 6px 0 0;
+font-size: 11px;
+color: #555;
+font-style: italic;
+}
+
+/* Marks Table */
+table.marks-table {
+border-collapse: collapse;
+font-size: 13px;
+width: 100%;
+}
+
+table.marks-table caption {
+caption-side: top;
+font-size: 14px;
+font-weight: bold;
+color: #003366;
+padding: 8px 0 10px;
+text-align: center;
+letter-spacing: 0.5px;
+}
+
+table.marks-table th {
+background-color: #003366;
+color: #ffffff;
+padding: 10px 8px;
+font-weight: bold;
+font-size: 12px;
+text-align: center;
+vertical-align: middle;
+}
+
+table.marks-table td {
+padding: 8px;
+vertical-align: middle;
+text-align: center;
+}
+
+table.marks-table tbodytr:nth-child(odd) {
+background-color: #f8fafc;
+}
+
+table.marks-table tbodytr:nth-child(even) {
+background-color: #ffffff;
+}
+
+.scholastic-cell {
+background-color: #eaf7ea;
+font-weight: bold;
+color: #1a5c1a;
+font-size: 12px;
+}
+
+.co-scholastic-cell {
+background-color: #fff4e8;
+font-weight: bold;
+color: #7a3200;
+font-size: 12px;
+}
+
+.grade-a { color: #1a5c1a; font-weight: bold; }
+.grade-b { color: #7a5200; font-weight: bold; }
+
+table.marks-table tfoot tr {
+background-color: #dce8ff;
+}
+
+table.marks-table tfoot td {
+padding: 10px 8px;
+font-weight: bold;
+font-size: 13px;
+color: #003366;
+}
+
+.tfoot-total { text-align: right; }
+.tfoot-marks { color: #003366; }
+.tfoot-pct { color: #1a5c1a; }
+
+/* Result & Grade Scale */
+.result-row {
+margin-top: 20px;
+display: flex;
+justify-content: space-between;
+gap: 16px;
+}
+
+.result-panel {
+flex: 1;
+border: 2px solid #003366;
+padding: 12px 16px;
+background-color: #e8f4e8;
+}
+
+table.result-table {
+border-collapse: collapse;
+width: 100%;
+}
+
+table.result-table td {
+padding: 4px;
+font-size: 13px;
+}
+
+table.result-table td.r-label {
+font-weight: bold;
+color: #003366;
+width: 40%;
+}
+
+.result-pass { font-weight: bold; font-size: 16px; color: #1a5c1a; }
+.result-division { font-weight: bold; color: #7a3200; }
+.result-pct { font-weight: bold; }
+
+.grade-panel {
+flex: 1;
+border: 1px solid #ccc;
+padding: 12px 16px;
+background-color: #f6f6f7;
+}
+
+.grade-panel h4 {
+margin: 0 0 6px;
+font-size: 12px;
+font-weight: bold;
+color: #003366;
+}
+
+table.grade-scale-table {
+border-collapse: collapse;
+width: 100%;
+}
+
+table.grade-scale-table td {
+font-size: 11px;
+padding: 2px 4px;
+}
+
+table.grade-scale-table td.g-code { font-weight: bold; color: #1a5c1a; width: 28px; }
+table.grade-scale-table td.g-range { color: #555; width: 50px; }
+table.grade-scale-table td.g-desc{ color: #333; }
+
+/* Signatures */
+.signatures {
+margin-top: 32px;
+display: flex;
+justify-content: space-between;
+padding-top: 8px;
+}
+
+.sig-box {
+text-align: center;
+min-width: 160px;
+}
+
+.sig-line {
+border-bottom: 1px solid #4e4a4a;
+margin-bottom: 6px;
+height: 36px;
+}
+
+.sig-label {
+margin: 0;
+font-size: 12px;
+font-weight: bold;
+color: #003366;
+}
+
+/* Note */
+.note {
+margin-top: 20px;
+padding: 10px 14px;
+background-color: #f5f2ce;
+border: 1px solid #f0c040;
+font-size: 11px;
+color: #555;
+line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+background-color: #003366;
+color: #b1c9ec;
+text-align: center;
+padding: 10px 20px;
+font-size: 11px;
+}
+
+.footer a {
+color: #ffd700;
+text-decoration: none;
+}
+
+    </style>
+
+<body>
+    <div class="card">
+        <!-- Header -->
+         <div class="header">
+            <div class="header-top">
+<div>
+<img src="d:\keethuhtml\university logo.png" alt="NITK Logo" width="800" height="80" />
+</div>
+</div>
+<div class="header-bottom">
+<h2>SECONDARY SCHOOL CERTIFICATE — CLASS X</h2>
+<p class="exam-year">Annual Examination — Academic Year 2024-25</p>
+</div>
+</div>
+
+<div class="body">
+
+<div class="student-info-row">
+
+<div class="student-details">
+<table class="info-table" border="1" cellpadding="6" cellspacing="0" width="100%">
+<tbody>
+<tr><td class="label">Student Name</td><td><strong> NIDHI</strong></td></tr>
+<tr><td class="label">Roll Number</td><td>2024-25-269874</td></tr>
+<tr><td class="label">Date of Birth</td><td>03-july-2006</td></tr>
+<tr><td class="label">School</td><td>Auguasta English medium School, Radison,New Delhi</td></tr>
+<tr><td class="label">Board</td><td> Central Board of Secondary Education (CBSE)</td></tr>
+<tr><td class="label">Academic Year</td><td>2024-25</td></tr>
+<tr><td class="label">Class</td><td>X (10th Standard)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="photo-box">
+<div class="photo-wrapper">
+<img src="d:\keethuhtml\student.jpg" width="130" height="200" />
+</div>
+<p class="photo-label"><strong> Nidhi</strong></p>
+</div>
+
+</div>
+
+<table class="marks-table" border="1" cellpadding="8" cellspacing="0" width="100%">
+<caption>STATEMENT OF MARKS — ANNUAL EXAMINATION 2024-25</caption>
+
+<thead>
+<tr>
+<th>S.No.</th>
+<th>Subject</th>
+<th>Area</th>
+<th>Max. Marks</th>
+<th>Marks Obtained</th>
+<th>Grade</th>
+<th>Remarks</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>1</td>
+<td>English</td>
+<td rowspan="7" class="scholastic-cell">Scholastic<br>Area</td>
+<td>100</td>
+<td><strong>88</strong></td>
+<td class="grade-a">A1</td>
+<td>Excellent</td>
+</tr>
+
+<tr><td>2</td><td>Hindi</td><td>100</td><td><strong>76</strong></td><td class="grade-b">B1</td><td>Good</td></tr>
+<tr><td>3</td><td>Mathematics</td><td>100</td><td><strong>92</strong></td><td class="grade-a">A1</td><td>Outstanding</td></tr>
+<tr><td>4</td><td>Science</td><td>100</td><td><strong>84</strong></td><td class="grade-a">A2</td><td>Very Good</td></tr>
+<tr><td>5</td><td>Social Science</td><td>100</td><td><strong>79</strong></td><td class="grade-b">B1</td><td>Good</td></tr>
+<tr><td>6</td><td>Computer Science</td><td>100</td><td><strong>95</strong></td><td class="grade-a">A1</td><td>Outstanding</td></tr>
+<tr><td>7</td><td>Sanskrit</td><td>100</td><td><strong>71</strong></td><td class="grade-b">B2</td><td>Satisfactory</td></tr>
+
+<tr><td>8</td><td>Physical Education</td><td class="co-scholastic-cell">Co-Scholastic<br>Area</td><td>100</td><td><strong>88</strong></td><td class="grade-a">A1</td><td>Excellent</td></tr>
+<tr><td>9</td><td>Art & Craft</td><td class="co-scholastic-cell">Co-Scholastic<br>Area</td><td>100</td><td><strong>90</strong></td><td class="grade-a">A1</td><td>Excellent</td></tr>
+<tr><td>10</td><td>Music</td><td class="co-scholastic-cell">Co-Scholastic<br>Area</td><td>100</td><td><strong>82</strong></td><td class="grade-a">A2</td><td>Very Good</td></tr>
+</tbody>
+
+<tfoot>
+<tr>
+<td colspan="3" class="tfoot-total">GRAND TOTAL</td>
+<td>1000</td>
+<td>845</td>
+<td colspan="2" class="tfoot-pct">Percentage: 84.5%</td>
+</tr>
+</tfoot>
+</table>
+
+<div class="result-row">
+
+<div class="result-panel">
+<table class="result-table">
+<tr><td class="r-label">Result</td><td class="result-pass">✔ PASS</td></tr>
+<tr><td class="r-label">Total Marks</td><td>845 / 1000</td></tr>
+<tr><td class="r-label">Percentage</td><td class="result-pct">84.5%</td></tr>
+<tr><td class="r-label">Division</td><td class="result-division">First Division</td></tr>
+</table>
+</div>
+
+<div class="grade-panel">
+<h4>GRADE SCALE:</h4>
+<table class="grade-scale-table">
+<tr><td class="g-code">A1</td><td class="g-range">91–100</td><td class="g-desc">Outstanding</td></tr>
+<tr><td class="g-code">A2</td><td class="g-range">81–90</td><td class="g-desc">Excellent</td></tr>
+<tr><td class="g-code">B1</td><td class="g-range">71–80</td><td class="g-desc">Very Good</td></tr>
+<tr><td class="g-code">B2</td><td class="g-range">61–70</td><td class="g-desc">Good</td></tr>
+<tr><td class="g-code">C1</td><td class="g-range">51–60</td><td class="g-desc">Average</td></tr>
+</table>
+</div>
+
+</div>
+
+<div class="signatures">
+<div class="sig-box"><img src="d:\keethuhtml\signature1.webp" alt="Class Teacher signature" width="95" height="45"><div class="sig-line"></div><p class="sig-label">Class Teacher</p></div>
+<div class="sig-box"><img src="d:\keethuhtml\signature2.png" width="95" height="45"><div class="sig-line"></div><p class="sig-label">Examination Controller</p></div>
+<div class="sig-box"><img src="d:\keethuhtml\signature3.jpg" width="95" height="45"><div class="sig-line"></div><p class="sig-label">Principal</p></div>
+</div>
+
+<div class="note">
+<strong>Note:</strong> This is a computer-generated mark card. Any discrepancy must be reported within 15 days.
+</div>
+
+</div>
+
+<div class="footer">
+Augusta University  
+1120 15th Street, Augusta, GA 30912| Afflicated to CBSE, New Delhi |  ©Augusta University. All Rights Reserved.
+ 
+         </div>
+
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
